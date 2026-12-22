@@ -15,6 +15,12 @@ export const register = createAsyncThunk('auth/register', async (form) => {
   return data;
 });
 
+// Reload the user from the API: the copy in localStorage may be old (e.g. the role changed)
+export const fetchMe = createAsyncThunk('auth/fetchMe', async () => {
+  const { data } = await api.get('/auth/me');
+  return data;
+});
+
 const authSlice = createSlice({
   name: 'auth',
   initialState: {
@@ -52,7 +58,10 @@ const authSlice = createSlice({
       .addCase(login.rejected, rejected)
       .addCase(register.pending, pending)
       .addCase(register.fulfilled, fulfilled)
-      .addCase(register.rejected, rejected);
+      .addCase(register.rejected, rejected)
+      .addCase(fetchMe.fulfilled, (state, action) => {
+        if (state.token) state.user = action.payload; // ignore the answer if the user logged out meanwhile
+      });
   },
 });
 

@@ -26,7 +26,8 @@ const register = async (req, res) => {
 // POST /api/auth/login  (public)
 const login = async (req, res) => {
   const { email, password } = req.body;
-  if (!email || !password) {
+  // Must be text: an object like { "$ne": null } would be run as a MongoDB query (NoSQL injection)
+  if (typeof email !== 'string' || typeof password !== 'string' || !email || !password) {
     return res.status(400).json({ message: 'Email and password are required' });
   }
 

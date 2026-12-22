@@ -17,7 +17,8 @@ export default function ReviewList({ eventId, isParticipant }) {
       .catch((err) => setError(err.message));
   }, [eventId]);
 
-  const alreadyReviewed = reviews.some((r) => r.user._id === user._id);
+  // r.user is null when the author's account was deleted, hence the ?.
+  const alreadyReviewed = reviews.some((r) => r.user?._id === user._id);
 
   const handleAdd = async (e) => {
     e.preventDefault();
@@ -53,9 +54,9 @@ export default function ReviewList({ eventId, isParticipant }) {
             <div className="row-main">
               <Stars rating={r.rating} />
               {r.comment && <div>{r.comment}</div>}
-              <div className="row-sub">{r.user.name}</div>
+              <div className="row-sub">{r.user?.name || 'Deleted user'}</div>
             </div>
-            {(r.user._id === user._id || user.role === 'admin') && (
+            {(r.user?._id === user._id || user.role === 'admin') && (
               <button className="destructive" onClick={() => handleDelete(r._id)}>Delete</button>
             )}
           </li>

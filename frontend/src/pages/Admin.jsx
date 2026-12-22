@@ -39,6 +39,7 @@ export default function Admin() {
     if (!window.confirm('Delete this event, its workshops and its reviews?')) return;
     try {
       await dispatch(deleteEvent(id)).unwrap();
+      if (editing?._id === id) setEditing(null); // close the form if we were editing this event
     } catch (err) {
       setError(err.message);
     }
@@ -89,7 +90,7 @@ export default function Admin() {
           <tbody>
             {cards.map((card) => (
               <tr key={card._id}>
-                <td>{card.user?.name}</td>
+                <td>{card.user?.name || 'Deleted user'}</td>
                 <td>{card.user?.email}</td>
                 <td>{card.user?.role}</td>
                 <td>{card.cardNumber}</td>

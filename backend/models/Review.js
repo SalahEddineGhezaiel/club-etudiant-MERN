@@ -9,6 +9,7 @@ const reviewSchema = new mongoose.Schema(
       required: [true, 'Rating is required'],
       min: [1, 'Rating must be between 1 and 5'],
       max: [5, 'Rating must be between 1 and 5'],
+      validate: { validator: Number.isInteger, message: 'Rating must be a whole number' },
     },
     comment: { type: String, default: '', trim: true },
   },

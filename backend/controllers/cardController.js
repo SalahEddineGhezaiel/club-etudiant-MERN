@@ -1,8 +1,9 @@
+const crypto = require('crypto');
 const MemberCard = require('../models/MemberCard');
 const User = require('../models/User');
 
-// shortcut: time-based number, unique index rejects the rare collision; use a counter if cards are created in bulk
-const generateCardNumber = () => `CLUB-${Date.now()}`;
+// Random, so two people registering at the same moment get different numbers, e.g. CLUB-3F9A1C07B2
+const generateCardNumber = () => `CLUB-${crypto.randomBytes(5).toString('hex').toUpperCase()}`;
 
 // GET /api/cards/me  (member)
 const getMyCard = async (req, res) => {

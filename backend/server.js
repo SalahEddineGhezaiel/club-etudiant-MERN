@@ -13,6 +13,11 @@ const app = express();
 
 app.use(cors({ origin: process.env.CLIENT_URL || '*' }));
 app.use(express.json()); // parses JSON request bodies into req.body
+// Express 5 leaves req.body undefined when nothing is sent: use {} so the controllers can still read it
+app.use((req, res, next) => {
+  req.body ??= {};
+  next();
+});
 
 app.get('/', (req, res) => {
   res.json({ message: 'Student Club API is running' });
